@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+datasets/download/
+datasets/processed/
+.env
+.vscode/
+
+.venv-recordio/
+results/checkpoints/
+*.pth
