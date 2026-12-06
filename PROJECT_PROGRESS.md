@@ -64,3 +64,10 @@ Do not report prototype tests as real attack success.
 - Model is untrained; denoising effectiveness is not established.
 
 - CASIA-WebFace RecordIO loader validated: 490,623 image records; sample images decode to 3x112x112; DataLoader batch test passed (batch size 4).
+
+### RTX 3050 GPU Environment
+- PyTorch 2.14.1+cu130 installed in project virtual environment.
+- CUDA 13.0 detected successfully.
+- NVIDIA GeForce RTX 3050 Laptop GPU (6GB VRAM) detected.
+- CUDA tensor computation test passed.
+- GPU training environment verified; full training benchmark pending.
