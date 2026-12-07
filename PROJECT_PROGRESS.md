@@ -71,3 +71,20 @@ Do not report prototype tests as real attack success.
 - NVIDIA GeForce RTX 3050 Laptop GPU (6GB VRAM) detected.
 - CUDA tensor computation test passed.
 - GPU training environment verified; full training benchmark pending.
+
+### Dataset Setup on RTX 3050 Laptop
+- Downloaded and extracted `faces_webface_112x112.zip`.
+- Verified RecordIO files: `train.rec`, `train.idx`, `train.lst`, `property`.
+- Verified benchmark files: LFW, AgeDB-30, CFP-FP, CFP-FF, CALFW and CPLFW.
+- Dataset loader validated 490,623 records.
+- Sample image shape: `[3,112,112]`.
+- GPU DataLoader batch test passed (batch size 8).
+
+### Purifier GPU Training Smoke Test
+- Updated dataset path in `training/purifier_train.py`.
+- Ran training using `python -m training.purifier_train`.
+- Device: NVIDIA RTX 3050 (`cuda`).
+- Training subset: 2,000 images; epochs: 1.
+- Training loss: `0.0005054837701027282`.
+- Checkpoint saved: `results/checkpoints/purifier_smoke_test.pth` (384,517 bytes).
+- This is a pipeline smoke test only; denoising and face identity preservation effectiveness remain unevaluated.

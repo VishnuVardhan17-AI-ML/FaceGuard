@@ -11,3 +11,5 @@ datasets/processed/
 .venv-recordio/
 results/checkpoints/
 *.pth
+
+datasets/

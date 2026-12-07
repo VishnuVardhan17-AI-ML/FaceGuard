@@ -1,5 +1,7 @@
-﻿import torch
+﻿
+import torch
 import torch.nn.functional as F
+
 
 def fgsm_attack(model, images, reference_images, epsilon=0.03):
     """
@@ -7,13 +9,13 @@ def fgsm_attack(model, images, reference_images, epsilon=0.03):
     Reduces cosine similarity with genuine reference images.
     """
 
-    adversarial_images = images.detach().clone()
-    adversarial_images.requires_grad_(True)
+    original = images.detach().clone()
+    adversarial = original.clone().requires_grad_(True)
 
     with torch.no_grad():
-        reference_embeddings = model(reference_images)
+        reference_embeddings, _ = model(reference_images)
 
-    adversarial_embeddings = model(adversarial_images)
+    adversarial_embeddings, _ = model(adversarial)
 
     similarity = F.cosine_similarity(
         adversarial_embeddings,
@@ -23,12 +25,10 @@ def fgsm_attack(model, images, reference_images, epsilon=0.03):
 
     loss = -similarity.mean()
 
-    gradients = torch.autograd.grad(
-        loss, adversarial_images
-    )[0]
+    gradients = torch.autograd.grad(loss, adversarial)[0]
 
-    adversarial_images = (
-        images + epsilon * gradients.sign()
+    adversarial = (
+        original + epsilon * gradients.sign()
     ).clamp(0, 1)
 
-    return adversarial_images.detach()
+    return adversarial.detach()

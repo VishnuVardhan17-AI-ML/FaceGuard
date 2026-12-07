@@ -1,5 +1,7 @@
-﻿import torch
+﻿
+import torch
 import torch.nn.functional as F
+
 
 def eot_pgd_attack(
     model,
@@ -14,10 +16,10 @@ def eot_pgd_attack(
     adversarial = original.clone()
 
     with torch.no_grad():
-        reference_embeddings = model(reference_images)
+        reference_embeddings, _ = model(reference_images)
 
     for _ in range(steps):
-        adversarial.requires_grad_(True)
+        adversarial = adversarial.detach().requires_grad_(True)
         total_gradient = torch.zeros_like(adversarial)
 
         for _ in range(eot_samples):
@@ -30,7 +32,7 @@ def eot_pgd_attack(
                 adversarial * brightness
             ).clamp(0, 1)
 
-            embeddings = model(transformed)
+            embeddings, _ = model(transformed)
 
             similarity = F.cosine_similarity(
                 embeddings,

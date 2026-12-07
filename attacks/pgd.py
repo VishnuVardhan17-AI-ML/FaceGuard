@@ -1,5 +1,7 @@
-﻿import torch
+﻿
+import torch
 import torch.nn.functional as F
+
 
 def pgd_attack(
     model,
@@ -13,12 +15,12 @@ def pgd_attack(
     adversarial = original.clone()
 
     with torch.no_grad():
-        reference_embeddings = model(reference_images)
+        reference_embeddings, _ = model(reference_images)
 
     for _ in range(steps):
-        adversarial.requires_grad_(True)
+        adversarial = adversarial.detach().requires_grad_(True)
 
-        embeddings = model(adversarial)
+        embeddings, _ = model(adversarial)
 
         similarity = F.cosine_similarity(
             embeddings,

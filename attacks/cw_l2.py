@@ -1,5 +1,7 @@
-﻿import torch
+﻿
+import torch
 import torch.nn.functional as F
+
 
 def cw_l2_attack(
     model,
@@ -10,11 +12,11 @@ def cw_l2_attack(
     confidence=0.0
 ):
     """
-    CW-L2 style untargeted face verification attack.
+    Simplified CW-style untargeted face verification attack.
     Minimizes L2 distortion while reducing reference similarity.
     """
 
-    original = images.detach()
+    original = images.detach().clone()
     adversarial = original.clone().requires_grad_(True)
 
     optimizer = torch.optim.Adam(
@@ -23,12 +25,12 @@ def cw_l2_attack(
     )
 
     with torch.no_grad():
-        reference_embeddings = model(reference_images)
+        reference_embeddings, _ = model(reference_images)
 
     for _ in range(steps):
         optimizer.zero_grad()
 
-        embeddings = model(adversarial)
+        embeddings, _ = model(adversarial)
 
         similarity = F.cosine_similarity(
             embeddings,
@@ -40,9 +42,7 @@ def cw_l2_attack(
             (adversarial - original) ** 2
         ).flatten(1).sum(dim=1)
 
-        attack_loss = F.relu(
-            similarity - confidence
-        )
+        attack_loss = F.relu(similarity - confidence)
 
         loss = (l2_distance + attack_loss).mean()
 
