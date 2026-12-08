@@ -13,3 +13,6 @@ results/checkpoints/
 *.pth
 
 datasets/
+
+# Evaluation checkpoints
+results/checkpoints/

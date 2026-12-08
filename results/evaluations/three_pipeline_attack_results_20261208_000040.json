@@ -1,0 +1,303 @@
+{
+    "metadata": {
+        "evaluation": "LFW three-pipeline adversarial verification-dodging evaluation",
+        "timestamp_utc": "2026-12-07T18:30:40.063225+00:00",
+        "device": "cuda",
+        "dataset": "LFW",
+        "total_images": 12000,
+        "total_pairs": 6000,
+        "genuine_pairs": 3000,
+        "impostor_pairs": 3000,
+        "num_folds": 10,
+        "threshold_grid_points": 4001,
+        "attack_batch_size": 4,
+        "epsilon": 0.03,
+        "model_checkpoint": "results/checkpoints/face_recognition_best.pth",
+        "purifier_checkpoints": {
+            "Gaussian": "results/checkpoints/purifier_gaussian_best.pth",
+            "Adversarial": "results/checkpoints/purifier_adversarial_best.pth"
+        },
+        "notes": [
+            "ASR measures genuine-pair verification dodging.",
+            "Thresholds are calibrated independently for each pipeline.",
+            "FGSM, PGD, MI-FGSM, CW-L2 and EOT-PGD are generated against the recognizer and evaluated through each pipeline.",
+            "BPDA-PGD is generated adaptively against each purifier separately.",
+            "CW-L2 is a simplified CW-style implementation without an epsilon cap.",
+            "These results are specific to this model, dataset and evaluation setup.",
+            "This evaluation does not establish comprehensive adversarial robustness."
+        ]
+    },
+    "threshold_calibration": {
+        "Baseline": {
+            "fold_thresholds": [
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997,
+                0.40549999999999997
+            ],
+            "mean_clean_genuine_similarity": 0.6654571294784546,
+            "clean_accuracy": 0.9491666666666667
+        },
+        "Gaussian": {
+            "fold_thresholds": [
+                0.4025000000000001,
+                0.4025000000000001,
+                0.4025000000000001,
+                0.4025000000000001,
+                0.4005000000000001,
+                0.4025000000000001,
+                0.4025000000000001,
+                0.4025000000000001,
+                0.4025000000000001,
+                0.4005000000000001
+            ],
+            "mean_clean_genuine_similarity": 0.6634586453437805,
+            "clean_accuracy": 0.9483333333333333
+        },
+        "Adversarial": {
+            "fold_thresholds": [
+                0.389,
+                0.389,
+                0.389,
+                0.389,
+                0.39149999999999996,
+                0.389,
+                0.389,
+                0.389,
+                0.38149999999999995,
+                0.389
+            ],
+            "mean_clean_genuine_similarity": 0.6344797611236572,
+            "clean_accuracy": 0.9348333333333334
+        }
+    },
+    "attack_results": [
+        {
+            "attack": "FGSM",
+            "asr": 0.9638723254998246,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654571294784546,
+            "mean_adversarial_similarity": 0.09576967358589172,
+            "mean_similarity_reduction": 0.5696874856948853,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Baseline",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654571294784546,
+            "mean_adversarial_similarity": -0.4207044541835785,
+            "mean_similarity_reduction": 1.0861616134643555,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Baseline",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "MI-FGSM",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654571294784546,
+            "mean_adversarial_similarity": -0.2816123068332672,
+            "mean_similarity_reduction": 0.9470694065093994,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Baseline",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "CW-L2",
+            "asr": 0.13679410733076114,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654571294784546,
+            "mean_adversarial_similarity": 0.5708913803100586,
+            "mean_similarity_reduction": 0.094565749168396,
+            "max_perturbation": 0.06652402877807617,
+            "epsilon": null,
+            "pipeline": "Baseline",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "EOT-PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654571294784546,
+            "mean_adversarial_similarity": -0.42441174387931824,
+            "mean_similarity_reduction": 1.0898689031600952,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Baseline",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "FGSM",
+            "asr": 0.9554854539081669,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634586453437805,
+            "mean_adversarial_similarity": 0.10365775227546692,
+            "mean_similarity_reduction": 0.5598008632659912,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Gaussian",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634586453437805,
+            "mean_adversarial_similarity": -0.3842107355594635,
+            "mean_similarity_reduction": 1.0476694107055664,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Gaussian",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "MI-FGSM",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634586453437805,
+            "mean_adversarial_similarity": -0.2582320272922516,
+            "mean_similarity_reduction": 0.9216907024383545,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Gaussian",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "CW-L2",
+            "asr": 0.11391517700665965,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634586453437805,
+            "mean_adversarial_similarity": 0.5811634063720703,
+            "mean_similarity_reduction": 0.0822952389717102,
+            "max_perturbation": 0.0665280818939209,
+            "epsilon": null,
+            "pipeline": "Gaussian",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "EOT-PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634586453437805,
+            "mean_adversarial_similarity": -0.38804924488067627,
+            "mean_similarity_reduction": 1.0515079498291016,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Gaussian",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "FGSM",
+            "asr": 0.16125579735997145,
+            "eligible_genuine_pairs": 2803,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6344797611236572,
+            "mean_adversarial_similarity": 0.516542911529541,
+            "mean_similarity_reduction": 0.11793684959411621,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Adversarial",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "PGD",
+            "asr": 0.12308241170174812,
+            "eligible_genuine_pairs": 2803,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6344797611236572,
+            "mean_adversarial_similarity": 0.5363913774490356,
+            "mean_similarity_reduction": 0.09808838367462158,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Adversarial",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "MI-FGSM",
+            "asr": 0.18551551908669284,
+            "eligible_genuine_pairs": 2803,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6344797611236572,
+            "mean_adversarial_similarity": 0.5001594424247742,
+            "mean_similarity_reduction": 0.13432031869888306,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Adversarial",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "CW-L2",
+            "asr": 0.029967891544773455,
+            "eligible_genuine_pairs": 2803,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6344797611236572,
+            "mean_adversarial_similarity": 0.6097946166992188,
+            "mean_similarity_reduction": 0.024685144424438477,
+            "max_perturbation": 0.0662621259689331,
+            "epsilon": null,
+            "pipeline": "Adversarial",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "EOT-PGD",
+            "asr": 0.12950410274705673,
+            "eligible_genuine_pairs": 2803,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6344797611236572,
+            "mean_adversarial_similarity": 0.53464275598526,
+            "mean_similarity_reduction": 0.09983700513839722,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Adversarial",
+            "evaluation_type": "standard_attack"
+        },
+        {
+            "attack": "BPDA-PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634586453437805,
+            "mean_adversarial_similarity": -0.37982282042503357,
+            "mean_similarity_reduction": 1.0432814359664917,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Gaussian",
+            "evaluation_type": "adaptive_bpda"
+        },
+        {
+            "attack": "BPDA-PGD",
+            "asr": 0.3107384944702105,
+            "eligible_genuine_pairs": 2803,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6344797611236572,
+            "mean_adversarial_similarity": 0.4375015199184418,
+            "mean_similarity_reduction": 0.19697824120521545,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03,
+            "pipeline": "Adversarial",
+            "evaluation_type": "adaptive_bpda"
+        }
+    ]
+}

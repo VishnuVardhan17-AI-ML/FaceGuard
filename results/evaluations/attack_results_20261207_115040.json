@@ -1,0 +1,119 @@
+{
+    "metadata": {
+        "evaluation": "LFW adversarial verification-dodging evaluation",
+        "timestamp_utc": "2026-12-07T06:20:40.621095+00:00",
+        "device": "cuda",
+        "dataset": "LFW",
+        "total_images": 12000,
+        "total_pairs": 6000,
+        "genuine_pairs": 3000,
+        "impostor_pairs": 3000,
+        "num_folds": 10,
+        "threshold_grid_points": 4001,
+        "attack_batch_size": 16,
+        "epsilon": 0.03,
+        "model_checkpoint": "results/checkpoints/face_recognition_best.pth",
+        "purifier_checkpoint": "results/checkpoints/purifier_gaussian_best.pth",
+        "notes": [
+            "ASR measures genuine-pair verification dodging.",
+            "CW-L2 is a simplified CW-style implementation without an epsilon cap.",
+            "BPDA-PGD is evaluated through the purifier and recognizer.",
+            "Results are specific to this model, dataset, and evaluation setup.",
+            "These results do not establish comprehensive adversarial robustness."
+        ]
+    },
+    "threshold_calibration": {
+        "original_clean_thresholds": [
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997,
+            0.40549999999999997
+        ],
+        "purified_clean_thresholds": [
+            0.4025000000000001,
+            0.4025000000000001,
+            0.4025000000000001,
+            0.4025000000000001,
+            0.4005000000000001,
+            0.4025000000000001,
+            0.4025000000000001,
+            0.4025000000000001,
+            0.4025000000000001,
+            0.4005000000000001
+        ]
+    },
+    "attack_results": [
+        {
+            "attack": "FGSM",
+            "asr": 0.9642230796211856,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654492020606995,
+            "mean_adversarial_similarity": 0.09577866643667221,
+            "mean_similarity_reduction": 0.569670557975769,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03
+        },
+        {
+            "attack": "PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654492020606995,
+            "mean_adversarial_similarity": -0.42056283354759216,
+            "mean_similarity_reduction": 1.0860120058059692,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03
+        },
+        {
+            "attack": "MI-FGSM",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654492020606995,
+            "mean_adversarial_similarity": -0.28163233399391174,
+            "mean_similarity_reduction": 0.9470815658569336,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03
+        },
+        {
+            "attack": "CW-L2",
+            "asr": 0.13819712381620483,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654492020606995,
+            "mean_adversarial_similarity": 0.5707874894142151,
+            "mean_similarity_reduction": 0.09466171264648438,
+            "max_perturbation": 0.06653857231140137,
+            "epsilon": null
+        },
+        {
+            "attack": "EOT-PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2851,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6654492020606995,
+            "mean_adversarial_similarity": -0.42435985803604126,
+            "mean_similarity_reduction": 1.0898090600967407,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03
+        },
+        {
+            "attack": "BPDA-PGD",
+            "asr": 1.0,
+            "eligible_genuine_pairs": 2853,
+            "total_genuine_pairs": 3000,
+            "mean_clean_similarity": 0.6634501218795776,
+            "mean_adversarial_similarity": -0.3799495995044708,
+            "mean_similarity_reduction": 1.043399691581726,
+            "max_perturbation": 0.030000001192092896,
+            "epsilon": 0.03
+        }
+    ]
+}
