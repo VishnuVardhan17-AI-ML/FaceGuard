@@ -16,3 +16,5 @@ datasets/
 
 # Evaluation checkpoints
 results/checkpoints/
+
+.venv-cpu/

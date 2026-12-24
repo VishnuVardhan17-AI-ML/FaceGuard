@@ -1,0 +1,2 @@
+"Evaluation","Dataset","GenuinePairsTested","InitiallyAcceptedPairs","SuccessfulAttacks","Threshold","AttackSuccessRatePercent","MeanL2Perturbation","MeanLinfPerturbation","MeanCleanSimilarity","MeanAdversarialSimilarity","MeanSimilarityReduction","DetectorAccuracy","DetectorROCAUC","ThresholdNote","Limitation"
+"LFW CW-L2 Preliminary","LFW","100","94","8","0.4055","8.51","0.210059","0.012109","0.677158","0.589247","0.087911","0.5","0.516","Preliminary; mean threshold from earlier LFW evaluation","100-pair sample; not an unbiased final ASR estimate"
