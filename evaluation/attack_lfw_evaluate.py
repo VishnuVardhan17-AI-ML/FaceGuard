@@ -19,7 +19,7 @@ from models.purifier import FaceGuardPurifier
 from attacks.fgsm import fgsm_attack
 from attacks.pgd import pgd_attack
 from attacks.mifgsm import mifgsm_attack
-from attacks.cw_l2 import cw_l2_attack
+from attacks.cw_l2_canonical import cw_l2_attack
 from attacks.eot_pgd import eot_pgd_attack
 from attacks.bpda_pgd import bpda_pgd_attack
 
@@ -248,7 +248,9 @@ def generate_attack(
             model,
             images,
             references,
-            steps=100
+            steps=1000,
+            verification_threshold=0.4055,
+            binary_search_steps=9
         )
 
     if name == "EOT-PGD":
