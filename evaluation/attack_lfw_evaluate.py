@@ -22,6 +22,7 @@ from attacks.mifgsm import mifgsm_attack
 from attacks.cw_l2_canonical import cw_l2_attack
 from attacks.eot_pgd import eot_pgd_attack
 from attacks.bpda_pgd import bpda_pgd_attack
+from attacks.autoattack_verification import auto_verification_attack
 
 
 # ---------------- CONFIGURATION ----------------
@@ -231,7 +232,7 @@ def generate_attack(
             references,
             epsilon=EPSILON,
             alpha=0.005,
-            steps=10
+            steps=100
         )
 
     if name == "MI-FGSM":
@@ -278,6 +279,15 @@ def generate_attack(
             epsilon=EPSILON,
             alpha=0.005,
             steps=10
+        )
+
+    if name in ("APGD-CE", "APGD-DLR", "FAB", "Square"):
+        return auto_verification_attack(
+            name,
+            model,
+            images,
+            references,
+            epsilon=EPSILON
         )
 
     raise ValueError(f"Unknown attack: {name}")
@@ -575,7 +585,11 @@ def main():
         "PGD",
         "MI-FGSM",
         "CW-L2",
-        "EOT-PGD"
+        "EOT-PGD",
+        "APGD-CE",
+        "APGD-DLR",
+        "FAB",
+        "Square"
     ]
 
     # Run all standard attacks through all pipelines.

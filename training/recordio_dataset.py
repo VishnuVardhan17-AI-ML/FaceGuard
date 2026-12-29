@@ -13,6 +13,8 @@ class FaceRecordIODataset(Dataset):
     HEADER_SIZE = 24
 
     def __init__(self, root, transform=None):
+        self._file = None
+        self._pid = None
         self.root = root
         self.rec_path = os.path.join(root, "train.rec")
         self.idx_path = os.path.join(root, "train.idx")
@@ -26,8 +28,9 @@ class FaceRecordIODataset(Dataset):
                 if len(parts) >= 2:
                     record_id, offset = map(int, parts[:2])
                     if record_id != 0:
-                       self.records.append((record_id, offset))
-                valid_records = []
+                        self.records.append((record_id, offset))
+
+        valid_records = []
 
         with open(self.rec_path, "rb") as f:
             for record_id, offset in self.records:
@@ -38,13 +41,10 @@ class FaceRecordIODataset(Dataset):
                 if magic == self.MAGIC and header[0] == 0:
                     valid_records.append((record_id, offset))
 
-                    self.records = valid_records
+        self.records = valid_records
 
         if not self.records:
             raise RuntimeError("No records found in train.idx")
-
-        self._file = None
-        self._pid = None
 
     def __len__(self):
         return len(self.records)
@@ -105,5 +105,6 @@ class FaceRecordIODataset(Dataset):
         return image, int(round(label))
 
     def __del__(self):
-        if self._file is not None:
-            self._file.close()
+        file_handle = getattr(self, "_file", None)
+        if file_handle is not None:
+            file_handle.close()
